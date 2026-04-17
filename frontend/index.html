@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Doc-Intelligence</title>
+    <meta name="description" content="AI Assistant for Logistics Documents">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Status Bar -->
+        <header class="status-bar">
+            <div class="brand">
+                <div class="logo"></div>
+                <h1>Ultra Doc-Intelligence</h1>
+            </div>
+            <div class="health-indicator">
+                <span class="pulse"></span> Endpoint Active
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Column -->
+            <div class="column">
+                <!-- Section 1: Upload Panel -->
+                <section class="glass-panel" id="upload-panel">
+                    <h2>Document Upload</h2>
+                    <div class="upload-zone" id="drop-zone">
+                        <div class="upload-icon">📄</div>
+                        <p>Drag & drop logisics document here</p>
+                        <span class="supported-formats">PDF, DOCX, TXT accepted</span>
+                        <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden>
+                        <button class="btn primary-btn" id="browse-btn">Browse Files</button>
+                    </div>
+                    
+                    <div id="upload-status" class="hidden">
+                        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                        <p id="upload-msg">Uploading...</p>
+                    </div>
+
+                    <div id="doc-info" class="hidden doc-card">
+                        <div class="doc-badge" id="doc-type-badge">PDF</div>
+                        <div class="doc-details">
+                            <h3 id="doc-filename">-</h3>
+                            <p>Doc ID: <span id="doc-id-display">-</span> | Chunks: <span id="doc-chunks">-</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Structured Extraction Panel -->
+                <section class="glass-panel disabled" id="extract-panel">
+                    <h2>Shipment Data Extraction</h2>
+                    <button class="btn secondary-btn w-full" id="extract-btn">Extract Form Fields</button>
+                    
+                    <div id="extract-loading" class="hidden">
+                        <div class="spinner"></div> Extracting data via LLM...
+                    </div>
+
+                    <div id="extract-results" class="hidden">
+                        <div id="extract-note" class="hidden extract-note"></div>
+                        <table class="data-table">
+                            <tbody id="extract-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="column">
+                <!-- Section 2: Q&A Panel -->
+                <section class="glass-panel disabled" id="qa-panel">
+                    <h2>Ask the Document</h2>
+                    <div class="qa-container">
+                        <div class="input-group">
+                            <input type="text" id="question-input" placeholder="e.g. What is the carrier rate?">
+                            <button class="btn primary-btn" id="ask-btn">Ask</button>
+                        </div>
+                        
+                        <div id="qa-loading" class="hidden">
+                            <div class="spinner"></div> Analyzing document chunks...
+                        </div>
+
+                        <div id="answer-container" class="hidden answer-card">
+                            <div class="answer-header">
+                                <h3>AI Answer</h3>
+                                <div class="badge" id="confidence-badge">HIGH CONFIDENCE</div>
+                            </div>
+                            <p class="answer-text" id="answer-text">-</p>
+                            
+                            <details class="source-accordion">
+                                <summary>View Source Chunks (<span id="source-score">0.0</span>)</summary>
+                                <div class="source-list" id="source-list">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
